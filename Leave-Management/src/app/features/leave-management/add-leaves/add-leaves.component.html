@@ -1,0 +1,34 @@
+<div class="addleaves">
+    <!-- <div class="container"> -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="addLeavesForm" (ngSubmit)="submit()">
+
+                    <div class="mb-3">
+                        <input type="text" formControlName="casual" class="form-control" placeholder="Casual">
+                        <div *ngIf="f['casual'].hasError('required') && (f['casual'].touched || f['casual'].dirty)">
+                            Casual is required
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" formControlName="sick" class="form-control" placeholder="Sick">
+                        <div *ngIf="f['sick'].hasError('required') && (f['sick'].touched || f['sick'].dirty)">
+                            Sick is required
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" formControlName="earned" class="form-control" placeholder="Earned">
+                        <div *ngIf="f['earned'].hasError('required') && (f['earned'].touched || f['earned'].dirty)">
+                            Earned is required
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary w-100">Add Leaves</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- </div> -->

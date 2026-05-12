@@ -1,0 +1,9 @@
+<div class="container" *ngIf="data.length > 0">
+    <app-common-table [columns]="cols" [data]="data" [actions]="actions" (actionClicked)="onActionClicked($event)">
+    </app-common-table>
+</div>
+<div class="container aler mt-5" *ngIf="data.length === 0">
+    <div class="alert alert-info">
+        No pending leaves
+    </div>
+</div>

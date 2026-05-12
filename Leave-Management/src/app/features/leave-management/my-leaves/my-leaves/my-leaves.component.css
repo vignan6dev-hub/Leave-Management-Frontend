@@ -1,0 +1,19 @@
+.myleaves{
+    margin-left:50px;
+
+}
+
+.table-head{
+    background-color: #212121 !important;
+    color: white;
+}
+
+
+.green td{
+    background-color: green;
+    color: white;
+}
+.red td{
+    background-color: red;
+    color: white;
+}

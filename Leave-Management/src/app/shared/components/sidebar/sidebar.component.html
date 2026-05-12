@@ -1,0 +1,32 @@
+<!-- 🔹 MOBILE NAVBAR -->
+<nav class="navbar bg-dark d-lg-none">
+    <div class="container-fluid">
+        <button class="btn btn-outline-light" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="text-white fw-bold">Dashboard</span>
+    </div>
+</nav>
+
+<div class="sidebar d-none d-lg-block">
+    <h4 class="mb-4 usrname">{{userName | titlecase}}</h4>
+
+    <p *ngFor="let item of filt" (click)="navigateTo(item)">
+        <i class="{{item.icon}}"></i>
+        {{item.name}}
+    </p>
+</div>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+        <h5>TicketFlow</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+        <p *ngFor="let item of filtered" (click)="navigateTo(item)">
+            <i class="{{item.icon}}"></i>
+            {{item.name}}
+        </p>
+    </div>
+</div>

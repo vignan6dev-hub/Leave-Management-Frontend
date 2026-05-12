@@ -1,0 +1,55 @@
+<div class="container">
+    <div class="row">
+        <div class="co">
+            <div class="card">
+                <div class="card-body">
+                    <p class="apply-title text-center"><b>Apply Leave</b></p>
+                    <form [formGroup]="applyLeaveForm" (ngSubmit)="submit()">
+                        <div class="mb-3">
+                            <select class="form-select" formControlName="leaveType">
+                                <option value="">Select Leave Type</option>
+                                <option value="casual">Casual Leave</option>
+                                <option value="earned">Earned Leave</option>
+                                <option value="sick">Sick Leave</option>
+                            </select>
+                            <div *ngIf="f['leaveType'].touched && f['leaveType'].invalid">
+                                <p class="text-danger">Leave Type is required</p>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-select" formControlName="durationType">
+                                <option value="">Select Duration</option>
+                                <option value="full-day">Full Day</option>
+                                <option value="half-day">Half Day</option>
+                            </select>
+                            <div *ngIf="f['durationType'].touched && f['durationType'].invalid">
+                                <p class="text-danger">Duration is required</p>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="date" class="form-control" formControlName="fromDate" [min]="todayDate"
+                                placeholder="From Date">
+                            <div *ngIf="f['fromDate'].touched && f['fromDate'].invalid">
+                                <p class="text-danger">From Date is required</p>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="date" class="form-control" formControlName="toDate" [min]="todayDate"
+                                placeholder="To Date">
+                            <div *ngIf="f['toDate'].touched && f['toDate'].invalid">
+                                <p class="text-danger">To Date is required</p>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" formControlName="reason" placeholder="Reason"></textarea>
+                            <div *ngIf="f['reason'].touched && f['reason'].invalid">
+                                <p class="text-danger">Reason is required</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

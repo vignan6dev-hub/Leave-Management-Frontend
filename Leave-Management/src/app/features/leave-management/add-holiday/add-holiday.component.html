@@ -1,0 +1,39 @@
+<div class="frm mt-5">
+    <div class="col-md-4">
+        <div class="card">
+
+
+            <div class="card-body">
+                <h3 class="text-center">Add Holiday</h3>
+                <form [formGroup]="holidayForm" (ngSubmit)="submit()">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" formControlName="name" placeholder="Name">
+                        <div *ngIf="f['name'].touched && f['name'].invalid">
+                            <p class="text-danger">Name is required</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="date" class="form-control" formControlName="date" [min]="todayDate"
+                            placeholder="Date">
+                        <div *ngIf="f['date'].touched && f['date'].invalid">
+                            <p class="text-danger">Date is required</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" formControlName="title" placeholder="Title">
+                        <div *ngIf="f['title'].touched && f['title'].invalid">
+                            <p class="text-danger">Title is required</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" formControlName="year" placeholder="Year">
+                        <div *ngIf="f['year'].touched && f['year'].invalid">
+                            <p class="text-danger">Year is required</p>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

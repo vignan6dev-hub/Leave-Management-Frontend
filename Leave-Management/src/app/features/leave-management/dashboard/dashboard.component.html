@@ -1,0 +1,56 @@
+<div class="container dash">
+    <div class="topbar">
+        <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-sub">{{currentDate.toDateString()}} — Welcome back, <b>{{userName}}</b> 👋</div>
+        </div>
+        <!-- <button class="btn-new"><i class="bi bi-plus-lg"></i> Apply Leave</button> -->
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon si-yellow"><i class="bi bi-calendar2-check"></i></div>
+                        <span class="card-trend si-yellow">Casual Leaves</span>
+                    </div>
+                    <div class="stat-val">{{usrLeaves?.casual || 0}} </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon si-blue"><i class="bi bi-heart-pulse"></i></div>
+                        <span class="card-trend si-blue">Sick Leaves</span>
+                    </div>
+                    <div class="stat-val">{{usrLeaves?.sick || 0}}</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon si-red"><i class="bi bi-trophy"></i></div>
+                        <span class="card-trend si-red">Earned Leaves</span>
+                    </div>
+                    <div class="stat-val">{{usrLeaves?.earned || 0}}</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4 downcard">
+        <div class="col-md-4">
+            <div class="card-white mt-3">
+                <app-apply-leave></app-apply-leave>
+            </div>
+        </div>
+        <div class="col-md-8 calen">
+            <div class="card">
+                <div class="card-body">
+                    <full-calendar [options]="calendarOptions"></full-calendar>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

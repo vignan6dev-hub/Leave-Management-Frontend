@@ -1,0 +1,90 @@
+<div class="register">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-center">Register</h4>
+                <form [formGroup]="registerForm" (ngSubmit)="submit()">
+                    <div class="mb-3">
+                        <input type="text" placeholder="Name" formControlName="name" class="form-control">
+                        <div *ngIf="f['name']?.touched && f['name']?.invalid">
+                            <span class="text-danger" *ngIf="f['name'].errors?.['required']">Name is
+                                required</span>
+                            <span class="text-danger" *ngIf="f['name'].errors?.['pattern']">Invalid Name</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" placeholder="Email" formControlName="email" class="form-control">
+                        <div *ngIf="f['email']?.touched && f['email']?.invalid">
+                            <span class="text-danger" *ngIf="f['email'].errors?.['required']">Email is
+                                required</span>
+                            <span class="text-danger" *ngIf="f['email'].errors?.['email']">Email is invalid</span>
+                            <span class="text-danger" *ngIf="f['email'].errors?.['pattern']">Invalid Email</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" placeholder="Password" formControlName="password" class="form-control">
+                        <div *ngIf="f['password']?.touched && f['password']?.invalid">
+                            <span class="text-danger" *ngIf="f['password'].errors?.['required']">Password is
+                                required</span>
+                            <span class="text-danger" *ngIf="f['password'].errors?.['pattern']">Password must contain:
+                                - At least 8 characters
+                                - One uppercase letter
+                                - One lowercase letter
+                                - One number
+                                - One special character</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <select formControlName="role" class="form-select">
+                            <option value="">Select Role</option>
+                            <option value="employee">Employee</option>
+                            <option value="manager">Manager</option>
+                            <option value="hr">HR</option>
+                        </select>
+                        <div *ngIf="f['role']?.touched && f['role']?.invalid">
+                            <span class="text-danger" *ngIf="f['role'].errors?.['required']">Role is required</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" placeholder="Mobile" formControlName="mobileno" class="form-control">
+                        <div *ngIf="f['mobileno']?.touched && f['mobileno']?.invalid">
+                            <span class="text-danger" *ngIf="f['mobileno'].errors?.['required']">Mobile is
+                                required</span>
+                            <span class="text-danger" *ngIf="f['mobileno'].errors?.['pattern']">Invalid Mobile</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <select formControlName="department" class="form-select">
+                            <option value="">Select Department</option>
+                            <option value="HR">HR</option>
+                            <option value="IT">IT</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                        <div *ngIf="f['department']?.touched && f['department']?.invalid">
+                            <span class="text-danger" *ngIf="f['department'].errors?.['required']">Department is
+                                required</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <select formControlName="designation" class="form-select">
+                            <option value="" selected>Select Designation</option>
+                            <option value="frontend">Frontend Developer</option>
+                            <option value="backend">Backend Developer</option>
+                            <option value="tester">Tester</option>
+                            <option value="manager">Manager</option>
+                            <option value="hr">HR</option>
+                            <option value="operations">Operations</option>
+                        </select>
+                        <div *ngIf="f['designation']?.touched && f['designation']?.invalid">
+                            <span class="text-danger" *ngIf="f['designation'].errors?.['required']">Designation is
+                                required</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
